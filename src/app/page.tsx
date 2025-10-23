@@ -1,65 +1,77 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Image from "next/image";
 
-export default function Home() {
+export default function CineVerse() {
+  const movies = [
+    { id: 1, title: "Inception", year: 2010, poster: "/i.jpg", rating: 8.8 },
+    { id: 2, title: "Interstellar", year: 2014, poster: "/in.jpg", rating: 8.6 },
+    { id: 3, title: "Avatar", year: 2009, poster: "/a.jpg", rating: 7.8 },
+    { id: 4, title: "The Dark Knight", year: 2008, poster: "/d.jpg", rating: 9.0 },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen bg-gradient-to-br from-gray-950 via-purple-900 to-black text-white font-sans relative overflow-hidden">
+      {/* Background Animation */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.1),transparent_70%)]"></div>
+
+      {/* Header */}
+      <header className="text-center py-12 relative z-10">
+        <motion.h1
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl font-extrabold tracking-wide"
+        >
+          Cine<span className="text-purple-400">Verse</span>
+        </motion.h1>
+        <p className="text-gray-300 mt-3">Explore. Watch. Feel the Magic 🎥</p>
+      </header>
+
+      {/* Search Bar */}
+      <div className="flex justify-center mt-6 relative z-10">
+        <input
+          type="text"
+          placeholder="Search for a movie..."
+          className="w-1/2 p-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </div>
+
+      {/* Movie Grid */}
+      <section className="grid grid-cols1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-10 py-14 relative z-10">
+        {movies.map((movie) => (
+          <motion.div
+            key={movie.id}
+            whileHover={{ scale: 1.05 }}
+            className="bg-white/10 backdrop-blur-md rounded-2xl shadow-lg overflow-hidden border border-white/20"
           >
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src={movie.poster}
+              alt={movie.title}
+              width={400}
+              height={400}
+              className="w-full h-64 object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div className="p-5 text-center">
+              <h2 className="text-xl font-semibold">{movie.title}</h2>
+              <p className="text-gray-400">{movie.year}</p>
+              <p className="text-yellow-400 mt-2">⭐ {movie.rating}</p>
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                className="mt-4 px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg font-medium"
+              >
+                Watch Trailer
+              </motion.button>
+            </div>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-6 text-gray-400 text-sm relative z-10">
+        © 2025 CineVerse — Designed with 🎬 by Samra
+      </footer>
+    </main>
   );
 }
